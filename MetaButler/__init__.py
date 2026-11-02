@@ -3,7 +3,6 @@ import os
 import sys
 import time
 from typing import List
-import spamwatch
 import telegram.ext as tg
 from telethon import TelegramClient
 from telethon.sessions import MemorySession
@@ -65,7 +64,6 @@ class MetaINIT:
         self.ERROR_LOGS: int = self.parser.getint('ERROR_LOGS', None)
         self.NO_LOAD = self.parser.get("NO_LOAD").split()
         self.NO_LOAD: List[str] = list(map(str, self.NO_LOAD))
-        self.spamwatch_api: str = self.parser.get('spamwatch_api', None)
         self.CASH_API_KEY: str = self.parser.get('CASH_API_KEY', None)
         self.TIME_API_KEY: str = self.parser.get('TIME_API_KEY', None)
         self.bot_id = 0 #placeholder
@@ -78,20 +76,6 @@ class MetaINIT:
         self.BOT_API_FILE_URL: str = self.parser.get('BOT_API_FILE_URL', "https://api.telegram.org/file/bot")
         self.PRIVATEBIN_INSTANCE: str = self.parser.get('PRIVATEBIN_INSTANCE', 'https://bin.0xfc.de/')
         self.SIBYL_KEY = self.parser.get('SIBYL_KEY', None)
-
-
-    def init_sw(self):
-        if self.spamwatch_api is None:
-            log.warning("SpamWatch API key is missing! Check your config.ini")
-            return None
-        else:
-            try:
-                sw = spamwatch.Client(spamwatch_api)
-                return sw
-            except:
-                sw = None
-                log.warning("Can't connect to SpamWatch!")
-                return sw
 
 
     def init_sibyl_client(self):
@@ -139,14 +123,10 @@ SUPPORT_USERS = get_user_list("supports")
 SARDEGNA_USERS = get_user_list("sardegnas")
 WHITELIST_USERS = get_user_list("whitelists")
 SPAMMERS = get_user_list("spammers")
-spamwatch_api = MInit.spamwatch_api
 WEATHER_API = MInit.WEATHER_API
 TIME_API_KEY = MInit.TIME_API_KEY
 PRIVATEBIN_INSTANCE = MInit.PRIVATEBIN_INSTANCE
 SIBYL_KEY = MInit.SIBYL_KEY
-
-# SpamWatch
-sw = MInit.init_sw()
 
 from MetaButler.modules import ALL_MODULES
 

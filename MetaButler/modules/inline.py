@@ -20,7 +20,7 @@ from MetaButler import (
     SUPPORT_USERS,
     DEV_USERS,
     WHITELIST_USERS,
-    sw, log
+    log
 )
 from MetaButler.modules.helper_funcs.misc import article
 from MetaButler.modules.helper_funcs.decorators import metainline
@@ -123,17 +123,6 @@ def inlineinfo(query: str, update: Update, context: CallbackContext) -> None:
         text += f"\n• Username: @{html.escape(user.username)}"
 
     text += f"\n• Permanent user link: {mention_html(user.id, 'link')}"
-
-    try:
-        spamwtc = sw.get_ban(int(user.id))
-        if spamwtc:
-            text += "<b>\n\n• SpamWatched:\n</b> Yes"
-            text += f"\n• Reason: <pre>{spamwtc.reason}</pre>"
-            text += "\n• Appeal at @SpamWatchSupport"
-        else:
-            text += "<b>\n\n• SpamWatched:</b> No"
-    except:
-        pass  # don't crash if api is down somehow...
 
     num_chats = sql.get_user_num_chats(user.id)
     text += f"\n• <b>Chat count</b>: <code>{num_chats}</code>"

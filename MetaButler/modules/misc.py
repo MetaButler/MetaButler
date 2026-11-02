@@ -21,7 +21,6 @@ from MetaButler import (
     DEV_USERS,
     WHITELIST_USERS,
     INFOPIC,
-    sw,
     StartTime,
 )
 from MetaButler.__main__ import STATS, USER_INFO, TOKEN
@@ -556,19 +555,6 @@ def spamcheck(update: Update, context: CallbackContext) -> None:
         text += f"\n<b> • Permanent user link</b>: {mention_html(user.id, 'link')}"
     else:
         text = ""
-
-    # Spamwatch Antispam
-    try:
-        spamwtc = sw.get_ban(int(user_id))
-        text += "\n\n<b>SpamWatch Information:</b>\n"
-        if spamwtc:
-            text += "<b> • SpamWatched:</b> Yes\n"
-            text += f"<b> • Reason</b>: <pre>{spamwtc.reason}</pre>\n"
-            text += " • Appeal at @SpamWatchSupport"
-        else:
-            text += "<b> • SpamWatched:</b> No"
-    except:
-        pass  # don't crash if api is down somehow...
 
     # Sibly Antispam
     if "sibylsystem" in ALL_MODULES:
